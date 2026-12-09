@@ -79,7 +79,7 @@ contains
         plane = new_planeX(0d0)
         boundary => plane
         rotation = new_BoundaryRotationZ(boundary, pi/2d0, [3d0, 4d0, 5d0])
-        ! futils uses clockwise rotations for a positive angle.
+        ! rot3d_x/y/z rotate clockwise for a positive angle.
         call vector_close(rotation%pnormal([3d0, 4d0, 5d0]), [0d0, -1d0, 0d0], 'rotated normal')
         call collision_at(rotation, [3d0, 3d0, 5d0], [3d0, 5d0, 5d0], &
                           0.5d0, [3d0, 4d0, 5d0], 'rotated plane')

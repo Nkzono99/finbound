@@ -169,3 +169,11 @@ v0.7.0 with the same dependency. The scalar compatibility suite passes in both
 builds. A build with `-O3 -Kieee -Mnofma -Mbounds` encounters the compiler's
 internal `memsym_of_ast:unexp.ast` error in `ellipsoidXYZ_hit`. Full-suite runtime
 validation for this release is therefore limited to gfortran.
+
+## Release validation (v0.7.2)
+
+v0.7.2 removes the futils dependency: the vector and string helpers are now the
+modules `m_finbound_vector` and `m_finbound_str` inside finbound, with the same
+formulas. No geometry code changed. The full gfortran 8.5.0 suite passes in debug
+and optimized builds with no dependency fetched (205,165 regression/compatibility
+checks plus the pre-existing tests), and the three benchmark examples compile.

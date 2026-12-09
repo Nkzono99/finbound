@@ -94,7 +94,7 @@ end module
 
 program test_scalar_compatibility
     use scalar_test_extensions
-    use m_vector, only: dot, normalized, normalize
+    use m_finbound_vector, only: dot, normalized, normalize
     implicit none
     type(t_Sphere) :: sphere
     type(t_CutSphereXYZ) :: cut

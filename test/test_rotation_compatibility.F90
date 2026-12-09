@@ -1,6 +1,6 @@
 program test_rotation_compatibility
     use finbound
-    use m_vector, only: rot3d_x, rot3d_y, rot3d_z
+    use m_finbound_vector, only: rot3d_x, rot3d_y, rot3d_z
     implicit none
     type(t_Sphere), target :: sphere
     class(t_Boundary), pointer :: p

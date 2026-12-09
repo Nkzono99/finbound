@@ -10,7 +10,7 @@ program test_sphere
 contains
 
     subroutine test_sphere_check_collision
-        use m_vector
+        use m_finbound_vector
         type(t_Sphere) :: sphere
         double precision :: p1(3), p2(3)
         type(t_CollisionRecord) :: record

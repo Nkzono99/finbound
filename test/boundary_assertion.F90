@@ -1,6 +1,6 @@
 module m_boundary_assertion
     use m_boundary_base
-    use futils, only : str
+    use m_finbound_str, only: str
     implicit none
 
     private

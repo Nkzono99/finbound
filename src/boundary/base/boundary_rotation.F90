@@ -1,7 +1,7 @@
 module m_boundary_rotation
     use m_boundary
     use m_ray
-    use m_vector
+    use m_finbound_vector
     implicit none
 
     type, extends(t_Boundary) :: t_BoundaryRotationXYZ

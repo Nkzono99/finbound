@@ -1,6 +1,6 @@
 module m_donut_boundary
     use m_boundary_base
-    use m_vector
+    use m_finbound_vector
     implicit none
 
     type, extends(t_Boundary) :: t_DonutXYZ

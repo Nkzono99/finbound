@@ -1,5 +1,5 @@
 module m_boundary
-    use futils, only: str
+    use m_finbound_str, only: str
     use m_material
     use m_ray
     implicit none

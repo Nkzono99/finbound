@@ -12,13 +12,11 @@ make
 # Linker flags
 ```
 LFLAGS = -Lfinbound/build/lib/ -Ifinbound/build/include/ -lfinbound
-
-Including dependencies (after installing futils in the same way):
-LFLAGS = -Lfutils/build/lib/ -Ifutils/build/include/ -lfutils -Lfinbound/build/lib/ -Ifinbound/build/include/ -lfinbound
 ```
 
 # Dependencies
-futils: https://github.com/Nkzono99/futils
+None. The vector and string helpers that used to come from futils are part of finbound
+(`m_finbound_vector`, `m_finbound_str`).
 
 # Faster queries for many boundaries
 

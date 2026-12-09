@@ -1,5 +1,5 @@
 module m_hyperboloid_boundary
-    use m_vector
+    use m_finbound_vector
     use m_boundary_base
     implicit none
 

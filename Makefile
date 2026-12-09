@@ -30,7 +30,7 @@ IFLAGS = -module $(INCLUDE) -I$(INCLUDE)
 # FC = gfortran
 # IFLAGS = -J$(INCLUDE) -I$(INCLUDE) 
 
-LFLAGS = -Llib/futils/build/lib -Ilib/futils/build/include/ -lfutils
+LFLAGS =
 FLAGS = $(IFLAGS) $(LFLAGS) 
 AR = ar rc
 
@@ -94,19 +94,12 @@ test_rectangle: build/test/test_rectangle.exe
 
 test: test_cylinder test_plane test_plane_with_hole test_rectangle build/test
 
-build/test/boundary_assertion.o: lib/futils/build/lib/libfutils.a
-
-lib/futils/build/lib/libfutils.a:
-	make -C lib/futils builddir 
-	make -C lib/futils
-
 builddir:
 	-$(MKDIR) build
 	-$(MKDIR) build\test
 	-$(MKDIR) build\test\lib
 	-$(MKDIR) $(LIBRARY_TO_BUILD)
 	-$(MKDIR) $(INCLUDE)
-	mkdir -C lib/futils builddir
 
 clean:
 	-$(RM) $(PROGRAM)
@@ -116,4 +109,3 @@ clean:
 	-$(RM) build/test/*.exe
 	-$(RM) build/test/*.o
 	-$(RM) build/test/lib/*.a
-	make -C lib/futils clean

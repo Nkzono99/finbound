@@ -1,6 +1,6 @@
 module m_triangle_boundary
     use m_boundary_base
-    use m_vector, only: cross, normalize
+    use m_finbound_vector, only: cross, normalize
     implicit none
 
     type, extends(t_Boundary) :: t_Triangle

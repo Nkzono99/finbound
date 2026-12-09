@@ -1,6 +1,6 @@
 module m_camera
     use m_ray, only: t_Ray, new_Ray
-    use m_vector
+    use m_finbound_vector
     implicit none
 
     type t_ParallelCamera

@@ -1,5 +1,5 @@
 module m_plane_with_hole_boundary
-    use m_vector
+    use m_finbound_vector
     use m_boundary_base
     use m_plane_boundary
     implicit none

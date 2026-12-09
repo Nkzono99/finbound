@@ -7,7 +7,6 @@
         "-I${workspaceFolder}/src/boundary",
         "-I${workspaceFolder}/src/boundary/base",
         "-I${workspaceFolder}/test",
-        "-I${workspaceFolder}/build/dependencies/futils/src",
     ],
     "files.eol": "\n",
 }

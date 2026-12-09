@@ -12,7 +12,7 @@ module m_boundary_bvh
     use m_rectangle_boundary, only: t_Rectangle
     use m_ellipsoid_boundary, only: t_EllipsoidXYZ
     use m_hyperboloid_boundary, only: t_HyperboloidXYZ
-    use m_vector, only: rot3d_x, rot3d_y, rot3d_z
+    use m_finbound_vector, only: rot3d_x, rot3d_y, rot3d_z
     use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
     implicit none
     private

@@ -13,6 +13,7 @@ program test_regressions
     call test_degenerate_motion
     call test_quadrics
     call test_camera
+    call test_optimized_camera
     call test_records
 
     print *, checks, ' checks;', failures, ' failures'
@@ -250,6 +251,39 @@ contains
         call check(abs(camera%Sl/2.5d9 - 1d0) < 1d-12, 'camera projected area integer overflow')
         camera = new_ParallelCamera_optimized(0d0, 0d0, reshape([1, 4, 2, 7, 3, 10], [2, 3]))
         call check(camera%nx == 3 .and. camera%ny == 5 .and. camera%nz == 7, 'optimized camera dimensions')
+    end subroutine
+
+    !> The plane of rays just covers the box. Built with OpenMP, every thread count gives the same camera every time.
+    subroutine test_optimized_camera
+        type(t_ParallelCamera) :: first, camera
+        integer, parameter :: ranges(2, 3) = reshape([0, 16, 0, 16, 0, 16], [2, 3])
+        double precision, parameter :: phiz = pi/3d0, side = 16d0*(cos(phiz) + sin(phiz))
+        integer :: i, j, k, wrong
+        double precision :: corner(3), across(3)
+        logical :: covered
+
+        first = new_ParallelCamera_optimized(phiz, -pi, ranges)
+        call check(abs(first%S - 16d0*side) < 1d-10, 'optimized camera area')
+        covered = .true.
+        do k = 1, 2
+            do j = 1, 2
+                do i = 1, 2
+                    corner = [ranges(i, 1), ranges(j, 2), ranges(k, 3)]
+                    corner = corner - first%p(:, 1)
+                    across = [dot_product(corner, first%p12)/dot_product(first%p12, first%p12), &
+                              dot_product(corner, first%p14)/dot_product(first%p14, first%p14), 0.5d0]
+                    covered = covered .and. dot_product(corner, first%n) > 0.999999d0 &
+                              .and. all(across > -1d-10 .and. across < 1d0 + 1d-10)
+                end do
+            end do
+        end do
+        call check(covered, 'optimized camera covers the box from outside')
+        wrong = 0
+        do i = 1, 20000
+            camera = new_ParallelCamera_optimized(phiz, -pi, ranges)
+            if (any(camera%p /= first%p) .or. camera%S /= first%S) wrong = wrong + 1
+        end do
+        call check(wrong == 0, 'optimized camera is the same every time')
     end subroutine
 
     subroutine test_records

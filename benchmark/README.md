@@ -177,3 +177,12 @@ modules `m_finbound_vector` and `m_finbound_str` inside finbound, with the same
 formulas. No geometry code changed. The full gfortran 8.5.0 suite passes in debug
 and optimized builds with no dependency fetched (205,165 regression/compatibility
 checks plus the pre-existing tests), and the three benchmark examples compile.
+
+## Release validation (v0.7.3)
+
+v0.7.3 fixes a data race in `new_ParallelCamera_optimized` in builds with
+OpenMP. The full suite passes with gfortran 8.5.0 (debug and optimized) and
+with ifort 2021.10 (with and without `-qopenmp`, 4 threads): 205,168
+regression/compatibility checks plus the pre-existing tests in each build. The
+three benchmark examples compile. The new check of the camera fails with
+v0.7.2 when it is built by ifort with `-qopenmp`.

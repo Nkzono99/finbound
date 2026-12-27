@@ -69,10 +69,15 @@ contains
         block
             integer :: i, j, k
             double precision :: p(3)
-            do concurrent(i=1:2, j=1:2, k=1:2)
-                p = [ranges(i, 1), ranges(j, 2), ranges(k, 3)]
-                p = [dot(nc1, p), dot(nc2, p), dot(obj%n, p)]
-                ps(:, (i - 1) + (j - 1)*2 + (k - 1)*4 + 1) = p(:)
+            ! Not do concurrent: with -qopenmp ifort runs it on several threads, and they share p.
+            do k = 1, 2
+                do j = 1, 2
+                    do i = 1, 2
+                        p = [ranges(i, 1), ranges(j, 2), ranges(k, 3)]
+                        p = [dot(nc1, p), dot(nc2, p), dot(obj%n, p)]
+                        ps(:, (i - 1) + (j - 1)*2 + (k - 1)*4 + 1) = p(:)
+                    end do
+                end do
             end do
         end block
 
